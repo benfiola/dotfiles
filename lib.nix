@@ -201,12 +201,16 @@ in
           let
             refindIconSize = "384-144";
 
+            # nixpkgs removed pkgs.refind as unmaintained; vendored in packages/refind-bin.
+            refindBin = pkgs.callPackage ./packages/refind-bin/package.nix { };
+
             refindTheme = pkgs.callPackage ./packages/refind-theme-regular/package.nix {
               iconSize = refindIconSize;
               dark = true;
             };
 
             refindInstall = pkgs.callPackage ./packages/refind/package.nix {
+              refind = refindBin;
               esp = config.boot.loader.efi.efiSysMountPoint;
               manageNvram = config.boot.loader.efi.canTouchEfiVariables;
               extraConfig = ''
@@ -231,7 +235,7 @@ in
             boot.lanzaboote.pkiBundle = nixpkgs.lib.mkDefault "/var/lib/sbctl";
 
             environment.systemPackages = [
-              pkgs.refind
+              refindBin
               pkgs.sbctl
               pkgs.efibootmgr
             ];

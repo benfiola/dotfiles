@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixpkgs.url = "github:nixos/nixpkgs/ef34387ddd751e1ab8857adf4676492d32eb24ec";
+    nixpkgs.url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
 
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
