@@ -23,16 +23,16 @@
     "brew-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1788591592,
-        "narHash": "sha256-NbwVKwKLFl0oXub7oPjvmDaOygCtV2oboeKTu4xXFTk=",
+        "lastModified": 1795051546,
+        "narHash": "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=",
         "owner": "Homebrew",
         "repo": "brew",
-        "rev": "08e85c4e42f5d8f1ea17c36cb59cf61c2ccb26c3",
+        "rev": "3e47189a707c739ee1278a28a3b845f5834574e6",
         "type": "github"
       },
       "original": {
         "owner": "Homebrew",
-        "ref": "6.0.22",
+        "ref": "7.0.15",
         "repo": "brew",
         "type": "github"
       }
@@ -122,6 +122,22 @@
         "type": "github"
       }
     },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796845324,
+        "narHash": "sha256-5BGZCEY7JaWFUCCtg6tUNTxwF+9pSGdJHy3NsuekmZo=",
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "rev": "da9806293fbe601c768647721df0c7784a77c368",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -170,16 +186,15 @@
         "brew-src": "brew-src"
       },
       "locked": {
-        "lastModified": 1789855671,
-        "narHash": "sha256-0cxcksH4KIQGCK2Ws9izFF6FImyahK19LQQfpu8ijRI=",
-        "owner": "benfiola",
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+        "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "a5164d0c0a919efd5bd6044f0a1874662aa83bd2",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
         "type": "github"
       },
       "original": {
-        "owner": "benfiola",
-        "ref": "patched",
+        "owner": "zhaofengli",
         "repo": "nix-homebrew",
         "type": "github"
       }
@@ -313,6 +328,7 @@
       "inputs": {
         "agenix": "agenix",
         "home-manager": "home-manager",
+        "homebrew-cask": "homebrew-cask",
         "lanzaboote": "lanzaboote",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

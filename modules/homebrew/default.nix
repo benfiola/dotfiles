@@ -5,6 +5,7 @@
       lib,
       pkgs,
       config,
+      inputs,
       ...
     }:
     let
@@ -22,10 +23,22 @@
         description = "Custom casks (name -> path to a Cask ruby file) to install via a synthesized local tap.";
       };
 
+      options.dotfiles.homebrew.taps = lib.mkOption {
+        type = lib.types.attrsOf lib.types.package;
+        default = { };
+        description = "Taps (<user>/homebrew-<repo> -> tap source) pinned and installed by nix-homebrew. Homebrew never clones taps itself.";
+      };
+
       config = lib.mkIf hostConfig.homebrew.enable {
+        dotfiles.homebrew.taps = {
+          "homebrew/homebrew-cask" = inputs.homebrew-cask;
+          "${customCasksTap.tapName}" = customCasksTap;
+        };
+
         nix-homebrew = {
           enable = true;
           user = hostConfig.user;
+          mutableTaps = false;
           extraEnv.HOMEBREW_GIT = "/usr/bin/git";
 
           package = lib.mkIf (hostConfig.homebrew.repoUrl != null) (
@@ -39,7 +52,7 @@
             }
           );
 
-          taps."${customCasksTap.tapName}" = customCasksTap;
+          taps = config.dotfiles.homebrew.taps;
 
           trust.taps = [ customCasksTap.tapTrustName ];
         };
@@ -51,6 +64,7 @@
             upgrade = true;
             cleanup = "zap";
           };
+          taps = builtins.attrNames config.nix-homebrew.taps;
           casks = customCasksTap.caskNames;
         };
       };
