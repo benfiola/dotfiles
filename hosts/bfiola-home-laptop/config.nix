@@ -1,6 +1,7 @@
 mkConfig:
 let
-  localKey = ./github.com-localkey.age;
+  gitFiolaKey = ./git.fiola.dev-localkey.age;
+  gitGithubKey = ./github.com-localkey.age;
 in
 mkConfig {
   system = "aarch64-darwin";
@@ -11,13 +12,22 @@ mkConfig {
     memory = 16;
     disk = 200;
   };
+  git.identities."git.fiola.dev-localkey" = {
+    name = "Ben Fiola";
+    email = "me@benfiola.com";
+    signingKey = gitFiolaKey;
+  };
   git.identities."github.com-localkey" = {
     name = "Ben Fiola";
     email = "me@benfiola.com";
-    signingKey = localKey;
+    signingKey = gitGithubKey;
+  };
+  ssh.hosts."git.fiola.dev-localkey" = {
+    key = gitFiolaKey;
+    hostname = "git.fiola.dev";
   };
   ssh.hosts."github.com-localkey" = {
-    key = localKey;
+    key = gitGithubKey;
     hostname = "github.com";
   };
   wireguard.tunnels = [

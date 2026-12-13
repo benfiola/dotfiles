@@ -349,6 +349,14 @@ in
           identityPath = ageIdentityPath;
           recipient = ageRecipient;
         };
+
+        ageDecrypt = pkgs.callPackage ./packages/age-decrypt/package.nix {
+          identityPath = ageIdentityPath;
+        };
+
+        ageEncrypt = pkgs.callPackage ./packages/age-encrypt/package.nix {
+          recipient = ageRecipient;
+        };
       in
       {
         default = pkgs.mkShell {
@@ -356,6 +364,8 @@ in
             pkgs.age
             pkgs.vim
             ageEdit
+            ageDecrypt
+            ageEncrypt
           ]
           ++ packages system;
         };
