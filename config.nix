@@ -4,6 +4,7 @@ let
   profile = host.profile or "";
 
   githubKey = ./modules/ssh/github.com.age;
+  homelabCa = ./modules/trust/homelab-ca.crt;
 
   common = {
     alfred.enable = false;
@@ -62,6 +63,12 @@ let
     starship.enable = true;
     steam.enable = false;
     tidal.enable = false;
+    trust = {
+      enable = true;
+      certificates = [
+        homelabCa
+      ];
+    };
     user = "bfiola";
     vim.enable = true;
     vscode.enable = false;
