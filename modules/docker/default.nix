@@ -4,10 +4,14 @@
       host,
       lib,
       pkgs,
+      osConfig,
       ...
     }:
     let
       config = host.config;
+
+      bundle = osConfig.environment.etc."ssl/certs/ca-certificates.crt".source;
+      certsDir = "/usr/local/share/ca-certificates/dotfiles";
     in
     lib.mkIf (config.docker.enable && config.platform == "darwin") {
       home.packages = [
@@ -24,11 +28,31 @@
             cpu = 2;
             disk = 100;
             memory = 2;
-            mounts = [ ];
+            mounts = [
+              {
+                location = "~";
+                writable = true;
+              }
+              {
+                location = "/nix/store";
+                writable = false;
+              }
+            ];
             nestedVirtualization = true;
             rosetta = true;
             runtime = "docker";
             vmType = "vz";
+            provision = [
+              {
+                mode = "system";
+                script = ''
+                  rm -rf ${certsDir}
+                  mkdir -p ${certsDir}
+                  cp ${bundle} ${certsDir}/ca-certificates.crt
+                  update-ca-certificates
+                '';
+              }
+            ];
           }
           // config.docker.colima
         );
