@@ -10,7 +10,7 @@
     };
 
   darwin =
-    { host, lib, pkgs, ... }:
+    { host, lib, pkgs, config, ... }:
     let
       hostConfig = host.config;
       certificates = lib.optionals hostConfig.trust.enable hostConfig.trust.certificates;
@@ -20,11 +20,9 @@
     {
       security.pki.certificateFiles = certificates;
 
-      environment.etc."ssl/cert.pem".source = trustSync.certPem certificates;
+      environment.etc."ssl/cert.pem".source =
+        trustSync.certPem config.environment.etc."ssl/certs/ca-certificates.crt".source;
 
-      # Always runs (even with an empty certificate list) so that disabling
-      # trust or removing a certificate tears down the keychain/search-list
-      # entry it created, rather than leaving it behind.
       system.activationScripts.postActivation.text = ''
         ${lib.getExe trustSync.script} ${keychain} ${hostConfig.user} ${lib.concatStringsSep " " certificates}
       '';
